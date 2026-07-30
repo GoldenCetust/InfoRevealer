@@ -1,0 +1,215 @@
+<UserControl x:Class="InfoRevealer.Views.DiskView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer x:Name="MainScrollViewer"
+                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="0,0,0,20">
+
+            <!-- Header -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="硬盘" Style="{StaticResource ModuleTitle}"/>
+                <Button Content="刷新" Style="{StaticResource RefreshButton}" Click="BtnRefresh_Click" Margin="0,2,0,0"/>
+                <TextBlock x:Name="TxtUpdateTime" Style="{StaticResource TimestampLabel}" Margin="12,5,0,0"/>
+                <ComboBox x:Name="CmbDiskSelect" Margin="16,2,0,0" MinWidth="200"
+                          Style="{StaticResource DarkComboBox}"
+                          SelectionChanged="CmbDiskSelect_SelectionChanged"/>
+            </StackPanel>
+
+            <!-- Section 1: Basic Info -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="基本信息" Style="{StaticResource SectionTitle}"/>
+                    <WrapPanel x:Name="BasicInfoCards"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Section 2: Real-time Status -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="实时运行状态" Style="{StaticResource SectionTitle}"/>
+                    <WrapPanel Margin="0,0,0,6">
+                        <Border Style="{StaticResource CardBorder}" Width="150" Margin="0,0,6,6" Padding="10">
+                            <StackPanel><TextBlock Text="读取速度" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtReadSpeed" Style="{StaticResource InfoValueLarge}" FontSize="22"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="150" Margin="0,0,6,6" Padding="10">
+                            <StackPanel><TextBlock Text="写入速度" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtWriteSpeed" Style="{StaticResource InfoValueLarge}" FontSize="22"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="140" Margin="0,0,6,6" Padding="10">
+                            <StackPanel><TextBlock Text="活动时间" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtDiskTime" Style="{StaticResource InfoValueLarge}" FontSize="22"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="140" Margin="0,0,6,6" Padding="10">
+                            <StackPanel><TextBlock Text="IO队列深度" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtQueueLength" Style="{StaticResource InfoValueLarge}" FontSize="22"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="160" Margin="0,0,6,6" Padding="10">
+                            <StackPanel><TextBlock Text="平均响应时间" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtAvgResponse" Style="{StaticResource InfoValueLarge}" FontSize="22"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="140" Margin="0,0,6,6" Padding="10">
+                            <StackPanel><TextBlock Text="当前温度" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtDiskTemp" Style="{StaticResource InfoValueLarge}" FontSize="22"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="180" Margin="0,0,6,6" Padding="10">
+                            <StackPanel><TextBlock Text="写入总量" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtTotalWritten" Style="{StaticResource InfoValueLarge}" FontSize="22"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="180" Margin="0,0,6,6" Padding="10">
+                            <StackPanel><TextBlock Text="读取总量" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtTotalRead" Style="{StaticResource InfoValueLarge}" FontSize="22"/></StackPanel></Border>
+                    </WrapPanel>
+                    <TextBlock Text="读写速度曲线 (60秒窗口)" Style="{StaticResource SectionTitle}" Margin="0,4,0,4"/>
+                    <Grid><Border Background="{StaticResource BrushChartBg}" CornerRadius="4" Height="200"><Canvas x:Name="SpeedChart" ClipToBounds="True"/></Border></Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Section 3: S.M.A.R.T. -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="S.M.A.R.T. 完整解读" Style="{StaticResource SectionTitle}"/>
+                    <ItemsControl x:Name="SmartItems">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,1" CornerRadius="3" Padding="6,4" Background="#1A1A2E">
+                                    <TextBlock Text="{Binding}" FontFamily="Consolas" FontSize="11"
+                                               Foreground="#CDD6F4" TextWrapping="Wrap"/>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Section 4: SSD / HDD Specific Analysis -->
+            <Border Style="{StaticResource CardBorder}" x:Name="SsdAnalysisCard">
+                <StackPanel>
+                    <TextBlock x:Name="TxtSsdTitle" Text="SSD 专项分析" Style="{StaticResource SectionTitle}"/>
+                    <WrapPanel x:Name="SsdAnalysisCards"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardBorder}" x:Name="HddAnalysisCard" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock x:Name="TxtHddTitle" Text="HDD 专项分析" Style="{StaticResource SectionTitle}"/>
+                    <WrapPanel x:Name="HddAnalysisCards"/>
+                    <StackPanel Margin="0,6,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="坏道扫描" Style="{StaticResource SectionTitle}"/>
+                            <Button x:Name="BtnBadSectorScan" Content="开始扫描" Style="{StaticResource ActionButton}"
+                                    Click="BtnBadSectorScan_Click" Margin="12,0,0,0"/>
+                        </StackPanel>
+                        <Border Background="{StaticResource BrushChartBg}" CornerRadius="4" Height="80" Margin="0,6,0,0">
+                            <Canvas x:Name="BadSectorCanvas" ClipToBounds="True"/>
+                        </Border>
+                        <TextBlock x:Name="TxtBadSectorResult" Style="{StaticResource InfoLabel}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Section 5: Performance Benchmark -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                        <TextBlock Text="性能实测与跑分" Style="{StaticResource SectionTitle}"/>
+                        <Button x:Name="BtnRunBench" Content="运行测试" Style="{StaticResource ActionButton}"
+                                Click="BtnRunBench_Click" Margin="12,0,0,0"/>
+                    </StackPanel>
+                    <WrapPanel Margin="0,0,0,6">
+                        <Border Style="{StaticResource CardBorder}" Width="160" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="顺序读取" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtSeqRead" Style="{StaticResource InfoValueLarge}" FontSize="22"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="160" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="顺序写入" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtSeqWrite" Style="{StaticResource InfoValueLarge}" FontSize="22"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="160" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="随机4K读取" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtRandRead4K" Style="{StaticResource InfoValueLarge}" FontSize="22"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="160" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="混合读写(70/30)" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtMixedRW" Style="{StaticResource InfoValueLarge}" FontSize="22"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="200" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="4K随机写入" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtRandWrite4K" Style="{StaticResource InfoValueLarge}" FontSize="22"/></StackPanel></Border>
+                    </WrapPanel>
+                    <TextBlock x:Name="TxtBenchNote" Style="{StaticResource InfoLabel}" Opacity="0.6" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Section 6: Health Assessment -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="健康度综合评估" Style="{StaticResource SectionTitle}"/>
+                    <WrapPanel Margin="0,0,0,6">
+                        <Border Style="{StaticResource CardBorder}" Width="180" Margin="0,0,6,6" Padding="10">
+                            <StackPanel>
+                                <TextBlock Text="综合健康评分" Style="{StaticResource InfoLabel}"/>
+                                <TextBlock x:Name="TxtHealthScore" Style="{StaticResource InfoValueLarge}" FontSize="32"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource CardBorder}" Width="200" Margin="0,0,6,6" Padding="10">
+                            <StackPanel>
+                                <TextBlock Text="坏块/坏道状态" Style="{StaticResource InfoLabel}"/>
+                                <TextBlock x:Name="TxtBadBlockStatus" Style="{StaticResource InfoValueLarge}" FontSize="22"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource CardBorder}" Width="200" Margin="0,0,6,6" Padding="10">
+                            <StackPanel>
+                                <TextBlock Text="写入磨损状态" Style="{StaticResource InfoLabel}"/>
+                                <TextBlock x:Name="TxtWearStatus" Style="{StaticResource InfoValueLarge}" FontSize="22"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource CardBorder}" Width="200" Margin="0,0,6,6" Padding="10">
+                            <StackPanel>
+                                <TextBlock Text="预计剩余寿命" Style="{StaticResource InfoLabel}"/>
+                                <TextBlock x:Name="TxtRemainingLife" Style="{StaticResource InfoValueLarge}" FontSize="22"/>
+                            </StackPanel>
+                        </Border>
+                    </WrapPanel>
+                    <WrapPanel Margin="0,0,0,6">
+                        <Border Style="{StaticResource CardBorder}" Width="180" Margin="0,0,6,6" Padding="10">
+                            <StackPanel><TextBlock Text="温度评分" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtTempScore" Style="{StaticResource InfoValue}" FontSize="14"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="180" Margin="0,0,6,6" Padding="10">
+                            <StackPanel><TextBlock Text="性能一致性" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtPerfScore" Style="{StaticResource InfoValue}" FontSize="14"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="180" Margin="0,0,6,6" Padding="10">
+                            <StackPanel><TextBlock Text="接口链路" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtLinkScore" Style="{StaticResource InfoValue}" FontSize="14"/></StackPanel></Border>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Section 7: Alerts -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="异常检测与预警" Style="{StaticResource SectionTitle}"/>
+                    <ItemsControl x:Name="AlertItems">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,1" CornerRadius="3" Padding="8,4" Background="#2A1A1A">
+                                    <TextBlock Text="{Binding}" FontSize="12" Foreground="#F38BA8" TextWrapping="Wrap"/>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock x:Name="TxtNoAlerts" Text="暂无告警" Style="{StaticResource InfoLabel}"
+                               Foreground="{StaticResource BrushSuccess}" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Section 8: Fault Diagnosis -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="故障诊断" Style="{StaticResource SectionTitle}"/>
+                    <WrapPanel Margin="0,0,0,6">
+                        <Button Content="开机慢" Style="{StaticResource SecondaryButton}" Click="BtnDiagSlowBoot_Click" Margin="0,0,6,6"/>
+                        <Button Content="复制掉速" Style="{StaticResource SecondaryButton}" Click="BtnDiagCopySlow_Click" Margin="0,0,6,6"/>
+                        <Button Content="加载慢" Style="{StaticResource SecondaryButton}" Click="BtnDiagLoadSlow_Click" Margin="0,0,6,6"/>
+                        <Button Content="异响" Style="{StaticResource SecondaryButton}" Click="BtnDiagNoise_Click" Margin="0,0,6,6"/>
+                        <Button Content="性能下降" Style="{StaticResource SecondaryButton}" Click="BtnDiagPerfDrop_Click" Margin="0,0,6,6"/>
+                        <Button Content="间歇卡顿" Style="{StaticResource SecondaryButton}" Click="BtnDiagStutter_Click" Margin="0,0,6,6"/>
+                    </WrapPanel>
+                    <Border Background="#1A1A2E" CornerRadius="4" Padding="10" Margin="0,4,0,0" MaxHeight="200">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <TextBlock x:Name="TxtDiagnosis" FontFamily="Consolas" FontSize="11"
+                                       Foreground="#CDD6F4" TextWrapping="Wrap"/>
+                        </ScrollViewer>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- Section 9: Professional Tools -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="专业工具" Style="{StaticResource SectionTitle}"/>
+                    <WrapPanel Margin="0,0,0,6">
+                        <Button Content="4K对齐检测" Style="{StaticResource SecondaryButton}" Click="BtnCheck4KAlign_Click" Margin="0,0,6,6"/>
+                        <Button Content="安全擦除指导" Style="{StaticResource SecondaryButton}" Click="BtnSecureEraseGuide_Click" Margin="0,0,6,6"/>
+                        <Button Content="数据恢复指导" Style="{StaticResource SecondaryButton}" Click="BtnRecoveryGuide_Click" Margin="0,0,6,6"/>
+                        <Button Content="分区建议" Style="{StaticResource SecondaryButton}" Click="BtnPartitionAdvice_Click" Margin="0,0,6,6"/>
+                    </WrapPanel>
+                    <Border Background="#1A1A2E" CornerRadius="4" Padding="10" Margin="0,4,0,0" MaxHeight="260">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <TextBlock x:Name="TxtToolResult" FontFamily="Consolas" FontSize="11"
+                                       Foreground="#CDD6F4" TextWrapping="Wrap"/>
+                        </ScrollViewer>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

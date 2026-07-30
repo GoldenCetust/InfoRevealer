@@ -1,0 +1,218 @@
+<UserControl x:Class="InfoRevealer.Views.NetworkView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer x:Name="MainScrollViewer"
+                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="0,0,0,20">
+
+            <!-- Header -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="网络" FontSize="20" FontWeight="Bold" Foreground="#CDD6F4" VerticalAlignment="Center"/>
+                <Button Content="刷新" Style="{StaticResource RefreshButton}" Click="BtnRefresh_Click" Margin="12,0,0,0" Width="60"/>
+                <TextBlock x:Name="TxtUpdateTime" Style="{StaticResource InfoLabel}" Margin="12,5,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- Section 1: Basic Info -->
+            <Expander IsExpanded="True" Margin="0,0,0,6">
+                <Expander.Header><TextBlock Text="基本信息" Style="{StaticResource SectionTitle}"/></Expander.Header>
+                <StackPanel Margin="0,4,0,0">
+                    <ComboBox x:Name="CmbAdapterSelect" Margin="0,0,0,8" MinWidth="280" Style="{StaticResource DarkComboBox}" SelectionChanged="CmbAdapterSelect_SelectionChanged"/>
+                    <WrapPanel x:Name="BasicInfoCards"/>
+                    <WrapPanel x:Name="DriverInfoCards" Margin="0,6,0,0"/>
+                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,6,0,0">
+                        <StackPanel>
+                            <TextBlock Text="PCIe 链路信息" Style="{StaticResource InfoLabel}" FontWeight="Bold" Margin="0,0,0,4"/>
+                            <TextBlock x:Name="TxtPcieLink" FontFamily="Consolas" FontSize="12" Foreground="#CDD6F4" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Expander>
+
+            <!-- Section 2: Wired -->
+            <Expander IsExpanded="True" Margin="0,0,0,6">
+                <Expander.Header><TextBlock Text="有线网络分析" Style="{StaticResource SectionTitle}"/></Expander.Header>
+                <StackPanel Margin="0,4,0,0">
+                    <WrapPanel x:Name="WiredInfoCards"/>
+                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,6,0,0"><StackPanel>
+                        <TextBlock Text="网线错误统计" Style="{StaticResource InfoLabel}" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="TxtWireErrors" FontFamily="Consolas" FontSize="12" Foreground="#CDD6F4" TextWrapping="Wrap"/></StackPanel></Border>
+                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,6,0,0"><StackPanel>
+                        <TextBlock Text="高级参数" Style="{StaticResource InfoLabel}" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <ScrollViewer MaxHeight="180" VerticalScrollBarVisibility="Auto">
+                            <TextBlock x:Name="TxtWiredAdvanced" FontFamily="Consolas" FontSize="11" Foreground="#CDD6F4" TextWrapping="Wrap"/></ScrollViewer></StackPanel></Border>
+                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,6,0,0"><StackPanel>
+                        <TextBlock Text="节能设置" Style="{StaticResource InfoLabel}" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="TxtPowerMgmt" FontFamily="Consolas" FontSize="12" Foreground="#CDD6F4" TextWrapping="Wrap"/></StackPanel></Border>
+                </StackPanel>
+            </Expander>
+
+            <!-- Section 3: Wireless -->
+            <Expander IsExpanded="True" Margin="0,0,0,6">
+                <Expander.Header><TextBlock Text="无线网络分析" Style="{StaticResource SectionTitle}"/></Expander.Header>
+                <StackPanel Margin="0,4,0,0">
+                    <WrapPanel x:Name="WifiInfoCards"/>
+                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,6,0,0"><StackPanel>
+                        <TextBlock Text="周围网络扫描" Style="{StaticResource InfoLabel}" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <ScrollViewer MaxHeight="140" VerticalScrollBarVisibility="Auto">
+                            <TextBlock x:Name="TxtWifiScan" FontFamily="Consolas" FontSize="11" Foreground="#CDD6F4" TextWrapping="Wrap"/></ScrollViewer></StackPanel></Border>
+                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,6,0,0"><StackPanel>
+                        <TextBlock Text="连接质量评分" Style="{StaticResource InfoLabel}" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="TxtWifiQuality" FontFamily="Consolas" FontSize="12" Foreground="#CDD6F4" TextWrapping="Wrap"/></StackPanel></Border>
+                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,6,0,0"><StackPanel>
+                        <TextBlock Text="高级参数 / OUI / Wi-Fi Direct" Style="{StaticResource InfoLabel}" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="TxtWifiAdvanced" FontFamily="Consolas" FontSize="11" Foreground="#CDD6F4" TextWrapping="Wrap"/></StackPanel></Border>
+                </StackPanel>
+            </Expander>
+
+            <!-- Section 4: IP Layer -->
+            <Expander IsExpanded="True" Margin="0,0,0,6">
+                <Expander.Header><TextBlock Text="IP 网络层" Style="{StaticResource SectionTitle}"/></Expander.Header>
+                <StackPanel Margin="0,4,0,0">
+                    <WrapPanel x:Name="IpInfoCards"/>
+                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,6,0,0"><StackPanel>
+                        <TextBlock Text="DNS 解析速度" Style="{StaticResource InfoLabel}" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="TxtDnsSpeed" FontFamily="Consolas" FontSize="12" Foreground="#CDD6F4" TextWrapping="Wrap"/></StackPanel></Border>
+                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,6,0,0"><StackPanel>
+                        <TextBlock Text="ARP 表" Style="{StaticResource InfoLabel}" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <ScrollViewer MaxHeight="100" VerticalScrollBarVisibility="Auto">
+                            <TextBlock x:Name="TxtArpTable" FontFamily="Consolas" FontSize="11" Foreground="#CDD6F4" TextWrapping="Wrap"/></ScrollViewer></StackPanel></Border>
+                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,6,0,0"><StackPanel>
+                        <TextBlock Text="路由表 (Top 20)" Style="{StaticResource InfoLabel}" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <ScrollViewer MaxHeight="120" VerticalScrollBarVisibility="Auto">
+                            <TextBlock x:Name="TxtRouteTable" FontFamily="Consolas" FontSize="11" Foreground="#CDD6F4" TextWrapping="Wrap"/></ScrollViewer></StackPanel></Border>
+                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,6,0,0"><StackPanel>
+                        <TextBlock Text="网络配置文件" Style="{StaticResource InfoLabel}" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="TxtNetProfile" FontFamily="Consolas" FontSize="12" Foreground="#CDD6F4" TextWrapping="Wrap"/></StackPanel></Border>
+                </StackPanel>
+            </Expander>
+
+            <!-- Section 5: Traffic -->
+            <Expander IsExpanded="True" Margin="0,0,0,6">
+                <Expander.Header><TextBlock Text="实时流量监控" Style="{StaticResource SectionTitle}"/></Expander.Header>
+                <StackPanel Margin="0,4,0,0">
+                    <WrapPanel Margin="0,0,0,6">
+                        <Border Style="{StaticResource CardBorder}" Width="150" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="下载速度" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtDownSpeed" Style="{StaticResource InfoValue}" FontSize="20"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="150" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="上传速度" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtUpSpeed" Style="{StaticResource InfoValue}" FontSize="20"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="140" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="TCP连接数" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtTcpConns" Style="{StaticResource InfoValue}" FontSize="20"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="140" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="UDP端点" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtUdpEndpoints" Style="{StaticResource InfoValue}" FontSize="20"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="140" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="实时延迟" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtLiveLatency" Style="{StaticResource InfoValue}" FontSize="20"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="160" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="24h下载" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtTotalDown24h" Style="{StaticResource InfoValue}" FontSize="16"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="160" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="24h上传" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtTotalUp24h" Style="{StaticResource InfoValue}" FontSize="16"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="160" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="TCP重传/s" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtTcpRetrans" Style="{StaticResource InfoValue}" FontSize="16"/></StackPanel></Border>
+                    </WrapPanel>
+                    <TextBlock Text="流量曲线 (60秒)" Style="{StaticResource SectionTitle}" Margin="0,4,4,4"/>
+                    <Grid><Border Background="#0D0D15" CornerRadius="4" Height="180"><Canvas x:Name="TrafficChart" ClipToBounds="True"/></Border></Grid>
+                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,6,0,0"><StackPanel>
+                        <TextBlock Text="按应用连接数 (Top 10)" Style="{StaticResource InfoLabel}" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <ScrollViewer MaxHeight="140" VerticalScrollBarVisibility="Auto">
+                            <TextBlock x:Name="TxtAppConns" FontFamily="Consolas" FontSize="11" Foreground="#CDD6F4" TextWrapping="Wrap"/></ScrollViewer></StackPanel></Border>
+                </StackPanel>
+            </Expander>
+
+            <!-- Section 6: Deep Diagnosis -->
+            <Expander IsExpanded="False" Margin="0,0,0,6">
+                <Expander.Header><TextBlock Text="深度网络诊断" Style="{StaticResource SectionTitle}"/></Expander.Header>
+                <StackPanel Margin="0,4,0,0">
+                    <WrapPanel Margin="0,0,0,6">
+                        <Border Style="{StaticResource CardBorder}" Width="220" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="DPC 延迟" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtDpcLatency" Style="{StaticResource InfoValue}" FontSize="16"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="220" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="RSS/IRQ亲和性" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtRssInfo" Style="{StaticResource InfoValue}" FontSize="13" TextWrapping="Wrap"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="220" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="网卡缓冲区" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtBufferInfo" Style="{StaticResource InfoValue}" FontSize="13" TextWrapping="Wrap"/></StackPanel></Border>
+                    </WrapPanel>
+                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,0,0,6"><StackPanel>
+                        <TextBlock Text="TCP全局参数" Style="{StaticResource InfoLabel}" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="TxtTcpGlobal" FontFamily="Consolas" FontSize="11" Foreground="#CDD6F4" TextWrapping="Wrap"/></StackPanel></Border>
+                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,0,0,6"><StackPanel>
+                        <TextBlock Text="Winsock / LSP" Style="{StaticResource InfoLabel}" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <ScrollViewer MaxHeight="120" VerticalScrollBarVisibility="Auto">
+                            <TextBlock x:Name="TxtWinsockLsp" FontFamily="Consolas" FontSize="11" Foreground="#CDD6F4" TextWrapping="Wrap"/></ScrollViewer></StackPanel></Border>
+                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,0,0,6"><StackPanel>
+                        <TextBlock Text="Hosts 文件" Style="{StaticResource InfoLabel}" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <ScrollViewer MaxHeight="120" VerticalScrollBarVisibility="Auto">
+                            <TextBlock x:Name="TxtHosts" FontFamily="Consolas" FontSize="11" Foreground="#CDD6F4" TextWrapping="Wrap"/></ScrollViewer></StackPanel></Border>
+                    <WrapPanel Margin="0,0,0,6">
+                        <Border Style="{StaticResource CardBorder}" Width="250" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="代理设置" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtProxy" Style="{StaticResource InfoValue}" FontSize="14" TextWrapping="Wrap"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="250" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="VPN 状态" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtVpnStatus" Style="{StaticResource InfoValue}" FontSize="14" TextWrapping="Wrap"/></StackPanel></Border>
+                    </WrapPanel>
+                </StackPanel>
+            </Expander>
+
+            <!-- Section 7: Port Security -->
+            <Expander IsExpanded="False" Margin="0,0,0,6">
+                <Expander.Header><TextBlock Text="端口与连接安全" Style="{StaticResource SectionTitle}"/></Expander.Header>
+                <StackPanel Margin="0,4,0,0">
+                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,0,0,6"><StackPanel>
+                        <TextBlock Text="监听端口" Style="{StaticResource InfoLabel}" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <ScrollViewer MaxHeight="120" VerticalScrollBarVisibility="Auto">
+                            <TextBlock x:Name="TxtListenPorts" FontFamily="Consolas" FontSize="11" Foreground="#CDD6F4" TextWrapping="Wrap"/></ScrollViewer></StackPanel></Border>
+                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,0,0,6"><StackPanel>
+                        <TextBlock Text="已建立连接 (Top 20)" Style="{StaticResource InfoLabel}" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <ScrollViewer MaxHeight="120" VerticalScrollBarVisibility="Auto">
+                            <TextBlock x:Name="TxtEstablished" FontFamily="Consolas" FontSize="11" Foreground="#CDD6F4" TextWrapping="Wrap"/></ScrollViewer></StackPanel></Border>
+                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,0,0,6"><StackPanel>
+                        <TextBlock Text="异常端口告警" Style="{StaticResource InfoLabel}" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="TxtDangerPorts" FontFamily="Consolas" FontSize="12" Foreground="#F38BA8" TextWrapping="Wrap"/></StackPanel></Border>
+                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,0,0,6"><StackPanel>
+                        <TextBlock Text="UPnP 状态" Style="{StaticResource InfoLabel}" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="TxtUpnp" FontFamily="Consolas" FontSize="12" Foreground="#CDD6F4" TextWrapping="Wrap"/></StackPanel></Border>
+                </StackPanel>
+            </Expander>
+
+            <!-- Section 8: Quality Score -->
+            <Expander IsExpanded="False" Margin="0,0,0,6">
+                <Expander.Header><TextBlock Text="网络质量综合评分" Style="{StaticResource SectionTitle}"/></Expander.Header>
+                <StackPanel Margin="0,4,0,0">
+                    <WrapPanel Margin="0,0,0,6">
+                        <Border Style="{StaticResource CardBorder}" Width="180" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="综合评分" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtQualityScore" Style="{StaticResource InfoValue}" FontSize="36"/><TextBlock x:Name="TxtQualityGrade" Style="{StaticResource InfoLabel}" FontSize="14" Margin="0,2,0,0"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="150" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="延迟分(30)" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtLatencyScore" Style="{StaticResource InfoValue}" FontSize="20"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="150" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="稳定性(25)" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtStabilityScore" Style="{StaticResource InfoValue}" FontSize="20"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="150" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="信号分(20)" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtSignalScore" Style="{StaticResource InfoValue}" FontSize="20"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="150" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="带宽分(15)" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtBandwidthScore" Style="{StaticResource InfoValue}" FontSize="20"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardBorder}" Width="150" Margin="0,0,6,6" Padding="10"><StackPanel><TextBlock Text="安全分(10)" Style="{StaticResource InfoLabel}"/><TextBlock x:Name="TxtSecurityScore" Style="{StaticResource InfoValue}" FontSize="20"/></StackPanel></Border>
+                    </WrapPanel>
+                </StackPanel>
+            </Expander>
+
+            <!-- Section 9: Fault Diagnosis -->
+            <Expander IsExpanded="False" Margin="0,0,0,6">
+                <Expander.Header><TextBlock Text="网络故障诊断" Style="{StaticResource SectionTitle}"/></Expander.Header>
+                <StackPanel Margin="0,4,0,0">
+                    <WrapPanel Margin="0,0,0,6">
+                        <Button Content="无法上网" Style="{StaticResource SecondaryButton}" Click="BtnDiagOffline_Click" Margin="0,0,6,6"/>
+                        <Button Content="网速慢" Style="{StaticResource SecondaryButton}" Click="BtnDiagSlow_Click" Margin="0,0,6,6"/>
+                        <Button Content="Wi-Fi掉线" Style="{StaticResource SecondaryButton}" Click="BtnDiagWifiDrop_Click" Margin="0,0,6,6"/>
+                        <Button Content="网站打不开" Style="{StaticResource SecondaryButton}" Click="BtnDiagSiteBlocked_Click" Margin="0,0,6,6"/>
+                        <Button Content="局域网共享" Style="{StaticResource SecondaryButton}" Click="BtnDiagShare_Click" Margin="0,0,6,6"/>
+                        <Button Content="VPN异常" Style="{StaticResource SecondaryButton}" Click="BtnDiagVpn_Click" Margin="0,0,6,6"/>
+                    </WrapPanel>
+                    <Border Background="#1A1A2E" CornerRadius="4" Padding="10" MaxHeight="220">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <TextBlock x:Name="TxtDiagnosis" FontFamily="Consolas" FontSize="11" Foreground="#CDD6F4" TextWrapping="Wrap"/></ScrollViewer></Border>
+                </StackPanel>
+            </Expander>
+
+            <!-- Section 10: Tools -->
+            <Expander IsExpanded="False" Margin="0,0,0,6">
+                <Expander.Header><TextBlock Text="网络专业工具" Style="{StaticResource SectionTitle}"/></Expander.Header>
+                <StackPanel Margin="0,4,0,0">
+                    <WrapPanel Margin="0,0,0,6">
+                        <Button Content="Ping" Style="{StaticResource SecondaryButton}" Click="BtnPing_Click" Margin="0,0,6,6"/>
+                        <Button Content="Tracert" Style="{StaticResource SecondaryButton}" Click="BtnTracert_Click" Margin="0,0,6,6"/>
+                        <Button Content="DNS查询" Style="{StaticResource SecondaryButton}" Click="BtnDnsQuery_Click" Margin="0,0,6,6"/>
+                        <Button Content="IP归属" Style="{StaticResource SecondaryButton}" Click="BtnIpLookup_Click" Margin="0,0,6,6"/>
+                        <Button Content="端口扫描" Style="{StaticResource SecondaryButton}" Click="BtnPortScan_Click" Margin="0,0,6,6"/>
+                        <Button Content="网络唤醒" Style="{StaticResource SecondaryButton}" Click="BtnWakeOnLan_Click" Margin="0,0,6,6"/>
+                        <Button Content="DHCP续租" Style="{StaticResource SecondaryButton}" Click="BtnDhcpRenew_Click" Margin="0,0,6,6"/>
+                        <Button Content="刷新DNS" Style="{StaticResource SecondaryButton}" Click="BtnFlushDns_Click" Margin="0,0,6,6"/>
+                        <Button Content="Winsock重置" Style="{StaticResource SecondaryButton}" Click="BtnWinsockReset_Click" Margin="0,0,6,6"/>
+                        <Button Content="网卡重置" Style="{StaticResource SecondaryButton}" Click="BtnAdapterReset_Click" Margin="0,0,6,6"/>
+                        <Button Content="IP冲突检测" Style="{StaticResource SecondaryButton}" Click="BtnIpConflictDetect_Click" Margin="0,0,6,6"/>
+                    </WrapPanel>
+                    <Border Background="#1A1A2E" CornerRadius="4" Padding="10" MaxHeight="280">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <TextBlock x:Name="TxtToolResult" FontFamily="Consolas" FontSize="11" Foreground="#CDD6F4" TextWrapping="Wrap"/></ScrollViewer></Border>
+                </StackPanel>
+            </Expander>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

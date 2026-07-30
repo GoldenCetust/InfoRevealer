@@ -1,0 +1,186 @@
+<UserControl x:Class="InfoRevealer.Views.MotherboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer x:Name="MainScrollViewer"
+                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="0,0,0,20">
+
+            <!-- Header -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="主板" Style="{StaticResource ModuleTitle}"/>
+                <Button Content="刷新" Style="{StaticResource RefreshButton}" Click="BtnRefresh_Click" Margin="0,2,0,0"/>
+                <TextBlock x:Name="TxtUpdateTime" Style="{StaticResource TimestampLabel}" Margin="12,5,0,0"/>
+            </StackPanel>
+
+            <!-- ===== 1. 基本信息 ===== -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="基本信息" Style="{StaticResource SectionTitle}"/>
+                    <WrapPanel x:Name="BasicInfoCards"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== 2. 供电 VRM 深度分析 ===== -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="供电 VRM 分析" Style="{StaticResource SectionTitle}"/>
+                    <WrapPanel x:Name="VrmInfoCards"/>
+                    <StackPanel Margin="0,6,0,0">
+                        <TextBlock Text="供电模块温度历史曲线" Style="{StaticResource SectionTitle}" Margin="0,4,0,4"/>
+                        <Grid><Border Background="{StaticResource BrushChartBg}" CornerRadius="4" Height="180"><Canvas x:Name="VrmTempChart" ClipToBounds="True"/></Border></Grid>
+                    </StackPanel>
+                    <TextBlock x:Name="TxtVrmAlert" Style="{StaticResource InfoLabel}" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== 3. 传感器监控 ===== -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="传感器监控" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock x:Name="TxtSuperIo" Style="{StaticResource InfoValue}" Margin="0,0,0,6"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                        <TextBlock Text="电压传感器" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" Width="180"/>
+                        <TextBlock Text="温度传感器" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" Width="180"/>
+                        <TextBlock Text="风扇转速" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" Width="180"/>
+                    </StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <ItemsControl Grid.Column="0" x:Name="VoltageSensorItems">
+                            <ItemsControl.ItemTemplate><DataTemplate><Border Margin="0,1" CornerRadius="3" Padding="6,3" Background="#1A1A2E"><TextBlock Text="{Binding}" FontFamily="Consolas" FontSize="10" Foreground="#CDD6F4"/></Border></DataTemplate></ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <ItemsControl Grid.Column="1" x:Name="TempSensorItems">
+                            <ItemsControl.ItemTemplate><DataTemplate><Border Margin="0,1" CornerRadius="3" Padding="6,3" Background="#1A1A2E"><TextBlock Text="{Binding}" FontFamily="Consolas" FontSize="10" Foreground="#CDD6F4"/></Border></DataTemplate></ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <ItemsControl Grid.Column="2" x:Name="FanSensorItems">
+                            <ItemsControl.ItemTemplate><DataTemplate><Border Margin="0,1" CornerRadius="3" Padding="6,3" Background="#1A1A2E"><TextBlock Text="{Binding}" FontFamily="Consolas" FontSize="10" Foreground="#CDD6F4"/></Border></DataTemplate></ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== 4. PCIe 链路分析 ===== -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="PCIe 链路分析" Style="{StaticResource SectionTitle}"/>
+                    <ItemsControl x:Name="PcieSlotItems">
+                        <ItemsControl.ItemTemplate><DataTemplate><Border Margin="0,1" CornerRadius="3" Padding="6,3" Background="#1A1A2E"><TextBlock Text="{Binding}" FontFamily="Consolas" FontSize="11" Foreground="#CDD6F4"/></Border></DataTemplate></ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="PCIe 错误计数" Style="{StaticResource SectionTitle}" Margin="0,8,0,4"/>
+                    <TextBlock x:Name="TxtPcieErrors" Style="{StaticResource InfoValue}" FontSize="11"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== 5. 内存插槽分析 ===== -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="内存插槽分析" Style="{StaticResource SectionTitle}"/>
+                    <WrapPanel x:Name="MemSlotCards"/>
+                    <ItemsControl x:Name="MemSlotItems">
+                        <ItemsControl.ItemTemplate><DataTemplate><Border Margin="0,1" CornerRadius="3" Padding="6,3" Background="#1A1A2E"><TextBlock Text="{Binding}" FontFamily="Consolas" FontSize="11" Foreground="#CDD6F4"/></Border></DataTemplate></ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== 6. 存储接口分析 ===== -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="存储接口分析" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock x:Name="TxtSataInfo" Style="{StaticResource InfoValue}" FontSize="12" Margin="0,2,0,0"/>
+                    <TextBlock x:Name="TxtM2Info" Style="{StaticResource InfoValue}" FontSize="12" Margin="0,2,0,0"/>
+                    <ItemsControl x:Name="StorageDeviceItems">
+                        <ItemsControl.ItemTemplate><DataTemplate><Border Margin="0,1" CornerRadius="3" Padding="6,3" Background="#1A1A2E"><TextBlock Text="{Binding}" FontFamily="Consolas" FontSize="10" Foreground="#CDD6F4"/></Border></DataTemplate></ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== 7. 板载设备分析 ===== -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="板载设备分析" Style="{StaticResource SectionTitle}"/>
+                    <ItemsControl x:Name="OnboardDeviceItems">
+                        <ItemsControl.ItemTemplate><DataTemplate><Border Margin="0,1" CornerRadius="3" Padding="6,3" Background="#1A1A2E"><TextBlock Text="{Binding}" FontFamily="Consolas" FontSize="11" Foreground="#CDD6F4"/></Border></DataTemplate></ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== 8. 扩展与接口状态 ===== -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="扩展与接口状态" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock x:Name="TxtUsbStats" Style="{StaticResource InfoValue}" FontSize="12" Margin="0,2,0,0"/>
+                    <ItemsControl x:Name="UsbDeviceItems">
+                        <ItemsControl.ItemTemplate><DataTemplate><Border Margin="0,1" CornerRadius="3" Padding="6,3" Background="#1A1A2E"><TextBlock Text="{Binding}" FontFamily="Consolas" FontSize="10" Foreground="#CDD6F4"/></Border></DataTemplate></ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock x:Name="TxtFrontPanel" Style="{StaticResource InfoValue}" FontSize="12" Margin="0,6,0,0"/>
+                    <TextBlock x:Name="TxtCmosBattery" Style="{StaticResource InfoValue}" FontSize="12" Margin="0,2,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== 9. BIOS 深度分析 ===== -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="BIOS 深度分析" Style="{StaticResource SectionTitle}"/>
+                    <WrapPanel x:Name="BiosDeepCards"/>
+                    <ItemsControl x:Name="BiosSettingsItems">
+                        <ItemsControl.ItemTemplate><DataTemplate><Border Margin="0,1" CornerRadius="3" Padding="6,3" Background="#1A1A2E"><TextBlock Text="{Binding}" FontFamily="Consolas" FontSize="11" Foreground="#CDD6F4"/></Border></DataTemplate></ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== 10. 硬件变更检测 ===== -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                        <TextBlock Text="硬件变更检测" Style="{StaticResource SectionTitle}"/>
+                        <Button x:Name="BtnCheckChanges" Content="检测变更" Style="{StaticResource ActionButton}" Click="BtnCheckChanges_Click" Margin="12,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock x:Name="TxtChangeLog" FontFamily="Consolas" FontSize="11" Foreground="#CDD6F4" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== 11. 故障诊断 ===== -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="故障诊断" Style="{StaticResource SectionTitle}"/>
+                    <WrapPanel Margin="0,0,0,6">
+                        <Button Content="无法开机" Style="{StaticResource SecondaryButton}" Click="BtnDiagNoBoot_Click" Margin="0,0,6,6"/>
+                        <Button Content="USB断连" Style="{StaticResource SecondaryButton}" Click="BtnDiagUsbDrop_Click" Margin="0,0,6,6"/>
+                        <Button Content="网卡断连" Style="{StaticResource SecondaryButton}" Click="BtnDiagNetDrop_Click" Margin="0,0,6,6"/>
+                        <Button Content="BIOS无法进入" Style="{StaticResource SecondaryButton}" Click="BtnDiagBiosEntry_Click" Margin="0,0,6,6"/>
+                        <Button Content="RGB无法控制" Style="{StaticResource SecondaryButton}" Click="BtnDiagRgbFail_Click" Margin="0,0,6,6"/>
+                        <Button Content="M.2无法识别" Style="{StaticResource SecondaryButton}" Click="BtnDiagM2Fail_Click" Margin="0,0,6,6"/>
+                        <Button Content="PCIe无法识别" Style="{StaticResource SecondaryButton}" Click="BtnDiagPcieFail_Click" Margin="0,0,6,6"/>
+                    </WrapPanel>
+                    <Border Background="#1A1A2E" CornerRadius="4" Padding="10" Margin="0,4,0,0" MaxHeight="240">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <TextBlock x:Name="TxtDiagnosis" FontFamily="Consolas" FontSize="11" Foreground="#CDD6F4" TextWrapping="Wrap"/>
+                        </ScrollViewer>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== 12. 专业工具 ===== -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="专业工具" Style="{StaticResource SectionTitle}"/>
+                    <WrapPanel Margin="0,0,0,6">
+                        <Button Content="CMOS重置向导" Style="{StaticResource SecondaryButton}" Click="BtnCmosReset_Click" Margin="0,0,6,6"/>
+                        <Button Content="BIOS备份恢复" Style="{StaticResource SecondaryButton}" Click="BtnBiosBackup_Click" Margin="0,0,6,6"/>
+                        <Button Content="BIOS升级风险评估" Style="{StaticResource SecondaryButton}" Click="BtnBiosUpgradeRisk_Click" Margin="0,0,6,6"/>
+                        <Button Content="硬件兼容性分析" Style="{StaticResource SecondaryButton}" Click="BtnCompatCheck_Click" Margin="0,0,6,6"/>
+                        <Button Content="带宽瓶颈分析" Style="{StaticResource SecondaryButton}" Click="BtnBottleneckCheck_Click" Margin="0,0,6,6"/>
+                        <Button Content="电源供电评估" Style="{StaticResource SecondaryButton}" Click="BtnPsuAssessment_Click" Margin="0,0,6,6"/>
+                        <Button Content="整机功耗计算器" Style="{StaticResource SecondaryButton}" Click="BtnPowerCalc_Click" Margin="0,0,6,6"/>
+                        <Button Content="PCIe带宽可视化" Style="{StaticResource SecondaryButton}" Click="BtnPcieBandwidthVis_Click" Margin="0,0,6,6"/>
+                    </WrapPanel>
+                    <Border Background="#1A1A2E" CornerRadius="4" Padding="10" Margin="0,4,0,0" MaxHeight="300">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <TextBlock x:Name="TxtToolResult" FontFamily="Consolas" FontSize="11" Foreground="#CDD6F4" TextWrapping="Wrap"/>
+                        </ScrollViewer>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
